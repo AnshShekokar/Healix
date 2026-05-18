@@ -1,0 +1,112 @@
+### Admin Login
+POST http://localhost:4000/api/admin/login
+Content-Type: application/json
+
+{
+  "email": "admin@prescripto.com",
+  "password": "adminpassword"
+}
+
+### Add Doctor (Run Admin Login first, then paste the token below)
+POST http://localhost:4000/api/admin/add-doctor
+atoken: eyJhbGciOiJIUzI1NiJ9.YWRtaW5AcHJlc2NyaXB0by5jb21hZG1pbnBhc3N3b3Jk.UTh53lfMIan4VjzFbsXZnprLM6DARd4WTbHkAe6cnpE 
+Content-Type: multipart/form-data; boundary=boundary123
+
+--boundary123
+Content-Disposition: form-data; name="name"
+
+Dr. Richard James
+--boundary123
+Content-Disposition: form-data; name="email"
+
+testdoctor123@prescripto.com
+--boundary123
+Content-Disposition: form-data; name="password"
+
+password123
+--boundary123
+Content-Disposition: form-data; name="speciality"
+
+General physician
+--boundary123
+Content-Disposition: form-data; name="degree"
+
+MBBS
+--boundary123
+Content-Disposition: form-data; name="experience"
+
+4 Years
+--boundary123
+Content-Disposition: form-data; name="about"
+
+Test Doctor
+--boundary123
+Content-Disposition: form-data; name="fees"
+
+50
+--boundary123
+Content-Disposition: form-data; name="address"
+
+{"line1": "17th Cross, Richmond", "line2": "Circle, Ring Road, London"}
+--boundary123
+Content-Disposition: form-data; name="image"; filename="doc1.png"
+Content-Type: image/png
+
+< ../frontend/src/assets/doc1.png
+--boundary123--
+
+### User Registration
+POST http://localhost:4000/api/user/register
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane2@example.com",
+  "password": "password123"
+}
+
+### User Login
+POST http://localhost:4000/api/user/login
+Content-Type: application/json
+
+{
+  "email": "jane2@example.com",
+  "password": "password123"
+}
+
+### Get User Profile
+GET http://localhost:4000/api/user/get-profile
+token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMDQyYzE5ZmM0ZDI1N2Q4MDc1MGZiYiIsImlhdCI6MTc3ODY3NjMxM30.u6T71bUcX5lzo4JMAd6haEbzQGwJUro80uAN9NtRzp4
+
+### Update User Profile
+POST http://localhost:4000/api/user/update-profile
+token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMDQyYzE5ZmM0ZDI1N2Q4MDc1MGZiYiIsImlhdCI6MTc3ODY3NjMxM30.u6T71bUcX5lzo4JMAd6haEbzQGwJUro80uAN9NtRzp4
+Content-Type: multipart/form-data; boundary=boundary123
+
+--boundary123
+Content-Disposition: form-data; name="name"
+
+Jane Updated
+--boundary123
+Content-Disposition: form-data; name="phone"
+
+9876543210
+--boundary123
+Content-Disposition: form-data; name="dob"
+
+2000-01-01
+--boundary123
+Content-Disposition: form-data; name="gender"
+
+Female
+--boundary123
+Content-Disposition: form-data; name="address"
+
+{"line1": "Updated St", "line2": "Updated City"}
+--boundary123
+Content-Disposition: form-data; name="image"; filename="profile.png"
+Content-Type: image/png
+
+< ../frontend/src/assets/upload_area.png
+--boundary123--
+
