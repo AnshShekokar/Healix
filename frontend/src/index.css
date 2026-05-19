@@ -7,10 +7,24 @@
     font-family: Outfit;
 }
 
-.active hr {
-    @apply block
+/* Navbar Underline Hover & Active Transitions */
+.custom-navbar a {
+    position: relative;
 }
 
+.custom-navbar a hr {
+    display: block;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+    opacity: 0;
+}
+
+.custom-navbar a:hover hr,
+.custom-navbar a.active hr {
+    transform: scaleX(1);
+    opacity: 1;
+}
 
 ::-webkit-scrollbar {
     @apply hidden

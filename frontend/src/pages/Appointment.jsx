@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import { assets } from '../assets/assets'
@@ -6,6 +6,7 @@ import RelatedDoctors from '../components/RelatedDoctors'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
+import { animate, createTimeline } from 'animejs'
 
 const Appointment = () => {
 
@@ -19,6 +20,10 @@ const Appointment = () => {
   const [docSlots, setDocSlots] = useState([])
   const [slotIndex, setSlotIndex] = useState(0)
   const [slotTime, setSlotTime] = useState('')
+
+  const imageRef = useRef(null)
+  const infoRef = useRef(null)
+  const slotsRef = useRef(null)
 
   const fetchDocInfo = async () => {
     const docInfo = doctors.find(doc => doc._id === docId)
@@ -124,15 +129,43 @@ const Appointment = () => {
     getAvailableSlots()
   }, [docInfo])
 
+  useEffect(() => {
+    if (docInfo) {
+      if (imageRef.current) imageRef.current.style.opacity = '0'
+      if (infoRef.current) infoRef.current.style.opacity = '0'
+      if (slotsRef.current) slotsRef.current.style.opacity = '0'
+
+      const tl = createTimeline({
+        defaults: {
+          easing: 'outExpo',
+          duration: 900
+        }
+      })
+
+      tl.add(imageRef.current, {
+        scale: [0.96, 1],
+        opacity: [0, 1]
+      })
+      .add(infoRef.current, {
+        translateX: [35, 0],
+        opacity: [0, 1]
+      }, '-=750')
+      .add(slotsRef.current, {
+        translateY: [25, 0],
+        opacity: [0, 1]
+      }, '-=750')
+    }
+  }, [docInfo])
+
   return docInfo ? (
     <div>
       {/* ---------- Doctor Details ----------- */}
       <div className='flex flex-col sm:flex-row gap-4'>
-        <div>
+        <div ref={imageRef} className='opacity-0'>
           <img className='bg-primary w-full sm:max-w-72 rounded-lg' src={docInfo.image} alt="" />
         </div>
 
-        <div className='flex-1 border border-gray-400 rounded-lg p-8 py-7 bg-white mx-2 sm:mx-0 mt-[-80px] sm:mt-0'>
+        <div ref={infoRef} className='flex-1 border border-gray-400 rounded-lg p-8 py-7 bg-white mx-2 sm:mx-0 mt-[-80px] sm:mt-0 opacity-0'>
           {/* ----- Doc Info : name, degree, experience ----- */}
           <p className='flex items-center gap-2 text-2xl font-medium text-gray-900'>
             {docInfo.name} 
@@ -158,7 +191,7 @@ const Appointment = () => {
       </div>
 
       {/* ---------- Booking Slots ----------- */}
-      <div className='sm:ml-72 sm:pl-4 mt-4 font-medium text-gray-700'>
+      <div ref={slotsRef} className='sm:ml-72 sm:pl-4 mt-4 font-medium text-gray-700 opacity-0'>
         <p>Booking slots</p>
         <div className='flex gap-3 items-center w-full overflow-x-scroll mt-4'>
           {

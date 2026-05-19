@@ -1,0 +1,17 @@
+# Credentials and secrets
+important_credentials/
+backend/check_password.js
+.env
+frontend/.env
+admin/.env
+
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,23 +1,81 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { assets } from '../assets/assets'
+import { animate, createTimeline, stagger } from 'animejs'
 
 const Contact = () => {
+  const pageTitleRef = useRef(null)
+  const imgRef = useRef(null)
+  const infoRef = useRef(null)
+  const btnRef = useRef(null)
+
+  useEffect(() => {
+    const tl = createTimeline({
+      defaults: {
+        easing: 'outExpo',
+        duration: 1000
+      }
+    });
+
+    tl.add(pageTitleRef.current, {
+      translateY: [30, 0],
+      opacity: [0, 1]
+    })
+    .add(imgRef.current, {
+      translateX: [-50, 0],
+      opacity: [0, 1]
+    }, '-=700')
+    .add(infoRef.current.children, {
+      translateY: [20, 0],
+      opacity: [0, 1],
+      delay: stagger(80)
+    }, '-=800');
+  }, []);
+
+  const handleMouseEnter = () => {
+    animate(btnRef.current, {
+      scale: 1.05,
+      backgroundColor: '#000000',
+      color: '#ffffff',
+      boxShadow: '0 10px 20px -5px rgba(0, 0, 0, 0.25)',
+      duration: 300,
+      easing: 'outQuad'
+    })
+  }
+
+  const handleMouseLeave = () => {
+    animate(btnRef.current, {
+      scale: 1,
+      backgroundColor: '#ffffff',
+      color: '#000000',
+      boxShadow: '0 0px 0px rgba(0, 0, 0, 0)',
+      duration: 300,
+      easing: 'outQuad'
+    })
+  }
+
   return (
     <div>
-      <div className='text-center text-2xl pt-10 text-gray-500'>
+      <div ref={pageTitleRef} className='text-center text-2xl pt-10 text-gray-500 opacity-0'>
         <p>CONTACT <span className='text-gray-700 font-semibold'>US</span></p>
       </div>
 
-      <div className='my-10 flex flex-col justify-center md:flex-row gap-10 mb-28 text-sm'>
-        <img className='w-full md:max-w-[360px]' src={assets.contact_image} alt="" />
+      <div className='my-10 flex flex-col justify-center md:flex-row gap-10 mb-28 text-sm overflow-hidden'>
+        <img ref={imgRef} className='w-full md:max-w-[360px] opacity-0' src={assets.contact_image} alt="" />
 
-        <div className='flex flex-col justify-center items-start gap-6'>
-          <p className='font-semibold text-lg text-gray-600'>Our OFFICE</p>
-          <p className='text-gray-500'>54709 Willms Station <br /> Suite 350, Washington, USA</p>
-          <p className='text-gray-500'>Tel: (415) 555-0132 <br /> Email: prescripto@gmail.com</p>
-          <p className='font-semibold text-lg text-gray-600'>Careers at PRESCRIPTO</p>
-          <p className='text-gray-500'>Learn more about our teams and job openings.</p>
-          <button className='border border-black px-8 py-4 text-sm hover:bg-black hover:text-white transition-all duration-500'>Explore Jobs</button>
+        <div ref={infoRef} className='flex flex-col justify-center items-start gap-6'>
+          <p className='font-semibold text-lg text-gray-600 opacity-0'>Our OFFICE</p>
+          <p className='text-gray-500 opacity-0'>54709 Willms Station <br /> Suite 350, Washington, USA</p>
+          <p className='text-gray-500 opacity-0'>Tel: (415) 555-0132 <br /> Email: prescripto@gmail.com</p>
+          <p className='font-semibold text-lg text-gray-600 opacity-0'>Careers at PRESCRIPTO</p>
+          <p className='text-gray-500 opacity-0'>Learn more about our teams and job openings.</p>
+          <button 
+            ref={btnRef}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            className='border border-black px-8 py-4 text-sm opacity-0 bg-white'
+          >
+            Explore Jobs
+          </button>
         </div>
       </div>
     </div>
