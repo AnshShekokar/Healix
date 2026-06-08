@@ -11,7 +11,7 @@ const userModel = mongoose.models.user || mongoose.model('user', userSchema);
 
 const listUsers = async () => {
     try {
-        await mongoose.connect(`${process.env.MONGODB_URI}/prescripto`);
+        await mongoose.connect(process.env.MONGODB_URI);
         const users = await userModel.find({});
         console.log("Registered Users:");
         users.forEach(user => {

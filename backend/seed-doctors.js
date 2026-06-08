@@ -57,7 +57,7 @@ const seedDoctors = async () => {
             const imagePath = path.join(__dirname, '..', 'frontend', 'src', 'assets', doc.image);
 
             // Check if doctor with this email already exists
-            const email = `${doc.name.toLowerCase().replace(/[^a-z]/g, '')}@prescripto.com`;
+            const email = `${doc.name.toLowerCase().replace(/[^a-z]/g, '')}@healix.com`;
             const existing = await doctorModel.findOne({ email });
             if (existing) {
                 console.log(`Skipping ${doc.name} - already exists`);

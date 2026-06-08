@@ -3,7 +3,7 @@ POST http://localhost:4000/api/admin/login
 Content-Type: application/json
 
 {
-  "email": "admin@prescripto.com",
+  "email": "admin@healix.com",
   "password": "adminpassword"
 }
 
@@ -19,7 +19,7 @@ Dr. Richard James
 --boundary123
 Content-Disposition: form-data; name="email"
 
-testdoctor123@prescripto.com
+testdoctor123@healix.com
 --boundary123
 Content-Disposition: form-data; name="password"
 

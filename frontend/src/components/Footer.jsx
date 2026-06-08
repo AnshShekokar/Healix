@@ -25,14 +25,14 @@ const Footer = () => {
               <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
               <ul className='flex flex-col gap-2 text-gray-600'>
                   <li>+1-212-456-7890</li>
-                  <li>prescripto@gmail.com</li>
+                  <li>healix@gmail.com</li>
               </ul>
           </div>
       </div>
       {/*---------- Copyright Section ----------*/}
       <div>
           <hr />
-          <p className='py-5 text-sm text-center'>Copyright 2026 @ Prescripto - All Right Reserved.</p>
+          <p className='py-5 text-sm text-center'>Copyright 2026 @ Healix - All Right Reserved.</p>
       </div>
     </div>
   )

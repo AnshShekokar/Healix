@@ -6,7 +6,7 @@ const testUpload = async () => {
     try {
         const formData = new FormData();
         formData.append('name', 'Dr. Test Doctor');
-        formData.append('email', `test${Date.now()}@prescripto.com`);
+        formData.append('email', `test${Date.now()}@healix.com`);
         formData.append('password', 'password123');
         formData.append('speciality', 'General physician');
         formData.append('degree', 'MBBS');
