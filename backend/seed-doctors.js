@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-dotenv.config({ override: true });
+dotenv.config();
 import mongoose from 'mongoose';
 import bcrypt from 'bcrypt';
 import { v2 as cloudinary } from 'cloudinary';
