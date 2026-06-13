@@ -128,7 +128,7 @@ const Navbar = () => {
                 {
                     token && userData
                         ? <div ref={containerRef} onClick={toggleDropdown} className='flex items-center gap-2 cursor-pointer relative select-none'>
-                            <img className='w-8 h-8 rounded-full object-cover border border-gray-200 hover:border-primary transition-all duration-300' src={userData.image || assets.profile_pic} alt="" />
+                            <img className='w-8 h-8 rounded-full object-cover border border-gray-200 hover:border-primary transition-all duration-300' src={userData.image && userData.image.startsWith('http') ? userData.image : assets.upload_area} alt="" />
                             <img ref={arrowRef} className='w-2.5' src={assets.dropdown_icon} alt="" />
                             <div 
                                 ref={dropdownRef}

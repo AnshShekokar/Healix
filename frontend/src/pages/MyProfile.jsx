@@ -73,12 +73,12 @@ const MyProfile = () => {
                 isEdit
                     ? <label htmlFor="image">
                         <div className='inline-block relative cursor-pointer'>
-                            <img className='w-36 h-36 rounded-full object-cover opacity-75' src={image ? URL.createObjectURL(image) : userData.image} alt="" />
+                            <img className='w-36 h-36 rounded-full object-cover opacity-75' src={image ? URL.createObjectURL(image) : (userData.image && userData.image.startsWith('http') ? userData.image : assets.upload_area)} alt="" />
                             <img className='w-10 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2' src={image ? '' : assets.upload_icon} alt="" />
                         </div>
                         <input onChange={(e) => setImage(e.target.files[0])} type="file" id='image' hidden />
                     </label>
-                    : <img className='w-36 h-36 rounded-full object-cover' src={userData.image} alt="" />
+                    : <img className='w-36 h-36 rounded-full object-cover' src={userData.image && userData.image.startsWith('http') ? userData.image : assets.upload_area} alt="" />
             }
 
             {

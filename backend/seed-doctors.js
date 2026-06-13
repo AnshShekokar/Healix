@@ -78,7 +78,7 @@ const seedDoctors = async () => {
                 degree: doc.degree,
                 experience: doc.experience,
                 about: doc.about,
-                fees: doc.fees,
+                fees: Math.round(doc.fees * 33.3),
                 address: doc.address,
                 date: Date.now()
             };

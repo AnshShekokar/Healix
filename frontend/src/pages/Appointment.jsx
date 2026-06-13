@@ -157,6 +157,22 @@ const Appointment = () => {
     }
   }, [docInfo])
 
+  const handleSlotMouseEnter = (e) => {
+    animate(e.currentTarget, {
+      scale: 1.05,
+      duration: 250,
+      easing: 'outQuad'
+    })
+  }
+
+  const handleSlotMouseLeave = (e) => {
+    animate(e.currentTarget, {
+      scale: 1,
+      duration: 250,
+      easing: 'outQuad'
+    })
+  }
+
   return docInfo ? (
     <div>
       {/* ---------- Doctor Details ----------- */}
@@ -193,10 +209,16 @@ const Appointment = () => {
       {/* ---------- Booking Slots ----------- */}
       <div ref={slotsRef} className='sm:ml-72 sm:pl-4 mt-4 font-medium text-gray-700 opacity-0'>
         <p>Booking slots</p>
-        <div className='flex gap-3 items-center w-full overflow-x-scroll mt-4'>
+        <div className='flex gap-3 items-center w-full overflow-x-scroll mt-4 py-2'>
           {
             docSlots.length && docSlots.map((item, index) => (
-              <div onClick={() => setSlotIndex(index)} className={`text-center py-6 min-w-16 rounded-full cursor-pointer hover:scale-105 transition-all duration-300 ${slotIndex === index ? 'bg-primary text-white' : 'border border-gray-200 hover:border-primary'}`} key={index}>
+              <div 
+                onClick={() => setSlotIndex(index)} 
+                onMouseEnter={handleSlotMouseEnter}
+                onMouseLeave={handleSlotMouseLeave}
+                className={`text-center py-6 min-w-16 rounded-full cursor-pointer ${slotIndex === index ? 'bg-primary text-white' : 'border border-gray-200'}`} 
+                key={index}
+              >
                 <p>{item[0] && daysOfWeek[item[0].datetime.getDay()]}</p>
                 <p>{item[0] && item[0].datetime.getDate()}</p>
               </div>
@@ -204,10 +226,16 @@ const Appointment = () => {
           }
         </div>
 
-        <div className='flex items-center gap-3 w-full overflow-x-scroll mt-4'>
+        <div className='flex items-center gap-3 w-full overflow-x-scroll mt-4 py-2'>
           {docSlots.length && docSlots[slotIndex].length === 0 && <p className='text-gray-500'>No slots available</p>}
           {docSlots.length && docSlots[slotIndex].map((item, index) => (
-            <p onClick={() => setSlotTime(item.time)} className={`text-sm font-light flex-shrink-0 px-5 py-2 rounded-full cursor-pointer hover:scale-105 transition-all duration-300 ${item.time === slotTime ? 'bg-primary text-white' : 'text-gray-400 border border-gray-300 hover:border-primary'}`} key={index}>
+            <p 
+              onClick={() => setSlotTime(item.time)} 
+              onMouseEnter={handleSlotMouseEnter}
+              onMouseLeave={handleSlotMouseLeave}
+              className={`text-sm font-light flex-shrink-0 px-5 py-2 rounded-full cursor-pointer ${item.time === slotTime ? 'bg-primary text-white' : 'text-gray-400 border border-gray-300'}`} 
+              key={index}
+            >
               {item.time}
             </p>
           ))}

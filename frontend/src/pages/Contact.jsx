@@ -64,8 +64,8 @@ const Contact = () => {
 
         <div ref={infoRef} className='flex flex-col justify-center items-start gap-6'>
           <p className='font-semibold text-lg text-gray-600 opacity-0'>Our OFFICE</p>
-          <p className='text-gray-500 opacity-0'>54709 Willms Station <br /> Suite 350, Washington, USA</p>
-          <p className='text-gray-500 opacity-0'>Tel: (415) 555-0132 <br /> Email: healix@gmail.com</p>
+          <p className='text-gray-500 opacity-0'>23, Adarsh Maullik Nagar, Sukhliya <br /> Indore, Madhya Pradesh, 452011, India</p>
+          <p className='text-gray-500 opacity-0'>Tel: +91-7974506515 <br /> Email: healix@gmail.com</p>
           <p className='font-semibold text-lg text-gray-600 opacity-0'>Careers at HEALIX</p>
           <p className='text-gray-500 opacity-0'>Learn more about our teams and job openings.</p>
           <button 

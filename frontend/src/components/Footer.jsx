@@ -8,7 +8,7 @@ const Footer = () => {
           {/*----- Left Section -----*/}
           <div className='flex flex-col gap-3'>
               <img className='w-40' src={assets.logo} alt="" />
-              <p className='w-full md:w-2/3 text-gray-600 leading-6'>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book</p>
+              <p className='w-full md:w-2/3 text-gray-600 leading-6'>Your health is our priority. At Healix, we bridge the gap between you and the best medical professionals. Book hassle-free appointments, access personalized care, and take control of your well-being today.</p>
           </div>
           {/*----- Center Section -----*/}
           <div>
@@ -24,7 +24,7 @@ const Footer = () => {
           <div>
               <p className='text-xl font-medium mb-5'>GET IN TOUCH</p>
               <ul className='flex flex-col gap-2 text-gray-600'>
-                  <li>+1-212-456-7890</li>
+                  <li>+91-7974506515</li>
                   <li>healix@gmail.com</li>
               </ul>
           </div>
