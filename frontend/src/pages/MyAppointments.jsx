@@ -97,6 +97,8 @@ const MyAppointments = () => {
   useEffect(() => {
     if (token) {
       getUserAppointments()
+    } else {
+      navigate('/login')
     }
   }, [token])
 

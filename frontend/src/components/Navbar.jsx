@@ -81,6 +81,7 @@ const Navbar = () => {
         setToken(false)
         setUserData(false)
         localStorage.removeItem('token')
+        navigate('/login')
     }
 
     const handleCreateAccountMouseEnter = (e) => {
