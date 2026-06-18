@@ -1,7 +1,7 @@
 <svg width="126" height="126" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg">
 <circle cx="62.8" cy="62.8" r="62.8" fill="url(#paint_linear_cardio)"/>
 <path d="M63 92C63 92 33 70 33 48C33 34 43.5 28 53.5 35C58.5 38.5 63 45 63 45C63 45 67.5 38.5 72.5 35C82.5 28 93 34 93 48C93 70 63 92 63 92Z" fill="#F7DECE"/>
-<path d="M43 48H52L56 36L61 60L65 44L69 52H78" stroke="#577CFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 60H52L57 42L62 78L67 48L71 60H83" stroke="#577CFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <defs>
 <linearGradient id="paint_linear_cardio" x1="62.8" y1="0" x2="62.8" y2="125.6" gradientUnits="userSpaceOnUse">
 <stop stop-color="#AFC1DC"/>
