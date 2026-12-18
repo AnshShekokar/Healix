@@ -1,0 +1,25 @@
+name: Keep Healix Backend & MongoDB Atlas Alive
+
+on:
+  schedule:
+    # Runs twice daily to keep MongoDB Atlas M0 active (avoids 60-day inactivity auto-pause)
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend health & MongoDB
+        run: |
+          status=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 90 --retry 2 --retry-delay 5 https://prescripto-backend-l6z8.onrender.com/api/health)
+          cat /tmp/health.json || true
+          echo ""
+          echo "Health endpoint HTTP status: $status"
+          if [ "$status" = "404" ]; then
+            curl -fsS --max-time 90 --retry 2 --retry-delay 5 https://prescripto-backend-l6z8.onrender.com/api/doctor/list > /dev/null
+            echo "Fallback /api/doctor/list succeeded"
+          elif [ "$status" != "200" ]; then
+            echo "Healix backend health check failed with status $status"
+            exit 1
+          fi

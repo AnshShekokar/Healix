@@ -10,22 +10,38 @@ const AppContextProvider = (props) => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL
 
     const [doctors, setDoctors] = useState([])
+    const [doctorsLoading, setDoctorsLoading] = useState(true)
+    const [slowLoading, setSlowLoading] = useState(false)
+    const [doctorsError, setDoctorsError] = useState('')
     const [token, setToken] = useState(localStorage.getItem('token') ? localStorage.getItem('token') : '')
     const [userData, setUserData] = useState(false)
 
     const getDoctorsData = async () => {
+        setDoctorsLoading(true)
+        setSlowLoading(false)
+        setDoctorsError('')
+        const slowTimer = setTimeout(() => setSlowLoading(true), 4000)
+
         try {
 
             const { data } = await axios.get(backendUrl + '/api/doctor/list')
             if (data.success) {
                 setDoctors(data.doctors)
             } else {
-                toast.error(data.message)
+                const msg = data.message || 'Failed to load doctors'
+                setDoctorsError(msg)
+                toast.error(msg)
             }
 
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            const msg = error?.response?.data?.message || error.message || 'Unable to reach server'
+            setDoctorsError(msg)
+            toast.error(msg)
+        } finally {
+            clearTimeout(slowTimer)
+            setSlowLoading(false)
+            setDoctorsLoading(false)
         }
     }
 
@@ -60,6 +76,7 @@ const AppContextProvider = (props) => {
 
     const value = {
         doctors, getDoctorsData,
+        doctorsLoading, slowLoading, doctorsError,
         currencySymbol,
         backendUrl,
         token, setToken,

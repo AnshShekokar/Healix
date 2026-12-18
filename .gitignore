@@ -2,6 +2,7 @@
 important_credentials/
 backend/check_password.js
 .env
+backend/.env
 frontend/.env
 admin/.env
 

@@ -7,7 +7,7 @@ import { animate } from 'animejs'
 const Navbar = () => {
 
     const navigate = useNavigate();
-    const { token, setToken, userData } = useContext(AppContext)
+    const { token, setToken, userData, setUserData } = useContext(AppContext)
 
     const [showMenu, setShowMenu] = useState(false)
     const [showDropdown, setShowDropdown] = useState(false)

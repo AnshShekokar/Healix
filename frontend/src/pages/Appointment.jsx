@@ -11,7 +11,7 @@ import { animate, createTimeline } from 'animejs'
 const Appointment = () => {
 
   const { docId } = useParams()
-  const { doctors, currencySymbol, backendUrl, token, getDoctorsData } = useContext(AppContext)
+  const { doctors, doctorsLoading, slowLoading, doctorsError, getDoctorsData, currencySymbol, backendUrl, token } = useContext(AppContext)
   const daysOfWeek = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
 
   const navigate = useNavigate()
@@ -70,7 +70,7 @@ const Appointment = () => {
         const slotTime = formattedTime
 
         // check if slot is available
-        const isSlotAvailable = docInfo.slots_booked[slotDate] && docInfo.slots_booked[slotDate].includes(slotTime) ? false : true
+        const isSlotAvailable = docInfo?.slots_booked?.[slotDate]?.includes(slotTime) ? false : true
 
         if (isSlotAvailable) {
           // add slot to array
@@ -94,6 +94,15 @@ const Appointment = () => {
     if (!token) {
       toast.warn('Login to book appointment')
       return navigate('/login')
+    }
+
+    if (!docSlots[slotIndex] || docSlots[slotIndex].length === 0) {
+      toast.warn('No slots available for selected date')
+      return
+    }
+    if (!slotTime) {
+      toast.warn('Please select a time slot')
+      return
     }
 
     try {
@@ -126,7 +135,9 @@ const Appointment = () => {
   }, [doctors, docId])
 
   useEffect(() => {
-    getAvailableSlots()
+    if (docInfo) {
+      getAvailableSlots()
+    }
   }, [docInfo])
 
   useEffect(() => {
@@ -173,6 +184,25 @@ const Appointment = () => {
     })
   }
 
+  if (doctorsLoading) {
+    return (
+      <div className='py-16 text-center text-gray-500 text-sm'>
+        {slowLoading ? 'Loading doctor details... (waking up backend server, this can take up to a minute)' : 'Loading doctor details...'}
+      </div>
+    )
+  }
+
+  if (doctorsError) {
+    return (
+      <div className='py-16 flex flex-col items-center gap-3 text-center'>
+        <p className='text-red-500 text-sm'>Unable to load doctor details ({doctorsError}).</p>
+        <button onClick={getDoctorsData} className='px-5 py-2 text-sm border border-primary text-primary rounded-full hover:bg-primary hover:text-white transition-colors'>
+          Retry
+        </button>
+      </div>
+    )
+  }
+
   return docInfo ? (
     <div>
       {/* ---------- Doctor Details ----------- */}
@@ -211,7 +241,7 @@ const Appointment = () => {
         <p>Booking slots</p>
         <div className='flex gap-3 items-center w-full overflow-x-scroll mt-4 py-2'>
           {
-            docSlots.length && docSlots.map((item, index) => (
+            docSlots.length > 0 && docSlots.map((item, index) => (
               <div 
                 onClick={() => setSlotIndex(index)} 
                 onMouseEnter={handleSlotMouseEnter}
@@ -227,8 +257,8 @@ const Appointment = () => {
         </div>
 
         <div className='flex items-center gap-3 w-full overflow-x-scroll mt-4 py-2'>
-          {docSlots.length && docSlots[slotIndex].length === 0 && <p className='text-gray-500'>No slots available</p>}
-          {docSlots.length && docSlots[slotIndex].map((item, index) => (
+          {docSlots.length > 0 && docSlots[slotIndex].length === 0 && <p className='text-gray-500'>No slots available</p>}
+          {docSlots.length > 0 && docSlots[slotIndex].map((item, index) => (
             <p 
               onClick={() => setSlotTime(item.time)} 
               onMouseEnter={handleSlotMouseEnter}
@@ -248,7 +278,7 @@ const Appointment = () => {
       <RelatedDoctors docId={docId} speciality={docInfo.speciality} />
 
     </div>
-  ) : null
+  ) : <div className='py-16 text-center text-gray-500 text-sm'>Doctor not found.</div>
 }
 
 export default Appointment
