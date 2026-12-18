@@ -54,8 +54,8 @@ const Dashboard = () => {
 
         <div className='pt-4 border border-t-0'>
           {
-            dashData.latestAppointments.map((item, index) => (
-              <div className='flex items-center px-6 py-3 gap-3 hover:bg-gray-100' key={index}>
+            dashData.latestAppointments.map((item) => (
+              <div className='flex items-center px-6 py-3 gap-3 hover:bg-gray-100 transition-colors duration-150' key={item._id}>
                 <img className='rounded-full w-10' src={item.docData.image} alt="" />
                 <div className='flex-1 text-sm'>
                   <p className='text-gray-800 font-medium'>{item.docData.name}</p>
@@ -66,7 +66,7 @@ const Dashboard = () => {
                     ? <p className='text-red-400 text-xs font-medium'>Cancelled</p>
                     : item.isCompleted
                       ? <p className='text-green-500 text-xs font-medium'>Completed</p>
-                      : <img onClick={() => cancelAppointment(item._id)} className='w-10 cursor-pointer' src={assets.cancel_icon} alt="" />
+                      : <img onClick={() => cancelAppointment(item._id)} className='w-10 cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-90' src={assets.cancel_icon} alt="Cancel appointment" />
                 }
               </div>
             ))

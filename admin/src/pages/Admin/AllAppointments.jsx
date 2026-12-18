@@ -31,8 +31,8 @@ const AllAppointments = () => {
           <p>Action</p>
         </div>
 
-        {appointments.reverse().map((item, index) => (
-          <div className='flex flex-wrap justify-between sm:grid grid-cols-[0.5fr_3fr_1fr_3fr_3fr_1fr_1fr] items-center text-gray-500 py-3 px-6 border-b hover:bg-gray-50' key={index}>
+        {[...appointments].reverse().map((item, index) => (
+          <div className='flex flex-wrap justify-between sm:grid grid-cols-[0.5fr_3fr_1fr_3fr_3fr_1fr_1fr] items-center text-gray-500 py-3 px-6 border-b hover:bg-gray-50 transition-colors duration-150' key={item._id}>
             <p className='hidden sm:block'>{index + 1}</p>
             <div className='flex items-center gap-2'>
               <img className='w-8 rounded-full' src={item.userData.image} alt="" /> <p>{item.userData.name}</p>
@@ -48,7 +48,7 @@ const AllAppointments = () => {
                 ? <p className='text-red-400 text-xs font-medium'>Cancelled</p>
                 : item.isCompleted
                   ? <p className='text-green-500 text-xs font-medium'>Completed</p>
-                  : <img onClick={() => cancelAppointment(item._id)} className='w-10 cursor-pointer' src={assets.cancel_icon} alt="" />
+                  : <img onClick={() => cancelAppointment(item._id)} className='w-10 cursor-pointer transition-transform duration-150 hover:scale-110 active:scale-90' src={assets.cancel_icon} alt="Cancel appointment" />
             }
           </div>
         ))}

@@ -21,21 +21,28 @@ const AdminContextProvider = (props) => {
                 toast.error(data.message);
             }
         } catch (error) {
-            toast.error(error.message);
+            toast.error(error?.response?.data?.message || error.message);
         }
     }
 
     const changeAvailability = async (docId) => {
+        const prevDoctors = doctors;
+        setDoctors((prev) =>
+            prev.map((doc) => (doc._id === docId ? { ...doc, available: !doc.available } : doc))
+        );
+
         try {
             const { data } = await axios.post(backendUrl + '/api/admin/change-availability', { docId }, { headers: { aToken } });
             if (data.success) {
                 toast.success(data.message);
                 getAllDoctors();
             } else {
+                setDoctors(prevDoctors);
                 toast.error(data.message);
             }
         } catch (error) {
-            toast.error(error.message);
+            setDoctors(prevDoctors);
+            toast.error(error?.response?.data?.message || error.message);
         }
     }
 
@@ -48,21 +55,7 @@ const AdminContextProvider = (props) => {
                 toast.error(data.message);
             }
         } catch (error) {
-            toast.error(error.message);
-        }
-    }
-
-    const cancelAppointment = async (appointmentId) => {
-        try {
-            const { data } = await axios.post(backendUrl + '/api/admin/cancel-appointment', { appointmentId }, { headers: { aToken } });
-            if (data.success) {
-                toast.success(data.message);
-                getAllAppointments();
-            } else {
-                toast.error(data.message);
-            }
-        } catch (error) {
-            toast.error(error.message);
+            toast.error(error?.response?.data?.message || error.message);
         }
     }
 
@@ -75,7 +68,42 @@ const AdminContextProvider = (props) => {
                 toast.error(data.message);
             }
         } catch (error) {
-            toast.error(error.message);
+            toast.error(error?.response?.data?.message || error.message);
+        }
+    }
+
+    const cancelAppointment = async (appointmentId) => {
+        const prevAppointments = appointments;
+        const prevDashData = dashData;
+
+        setAppointments((prev) =>
+            prev.map((item) => (item._id === appointmentId ? { ...item, cancelled: true } : item))
+        );
+        setDashData((prev) =>
+            prev
+                ? {
+                    ...prev,
+                    latestAppointments: prev.latestAppointments.map((item) =>
+                        item._id === appointmentId ? { ...item, cancelled: true } : item
+                    ),
+                }
+                : prev
+        );
+
+        try {
+            const { data } = await axios.post(backendUrl + '/api/admin/cancel-appointment', { appointmentId }, { headers: { aToken } });
+            if (data.success) {
+                toast.success(data.message);
+                await Promise.all([getAllAppointments(), getDashData()]);
+            } else {
+                setAppointments(prevAppointments);
+                setDashData(prevDashData);
+                toast.error(data.message);
+            }
+        } catch (error) {
+            setAppointments(prevAppointments);
+            setDashData(prevDashData);
+            toast.error(error?.response?.data?.message || error.message);
         }
     }
 

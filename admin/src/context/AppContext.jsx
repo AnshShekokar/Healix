@@ -9,6 +9,7 @@ const AppContextProvider = (props) => {
     const calculateAge = (dob) => {
         const today = new Date()
         const birthDate = new Date(dob)
+        if (Number.isNaN(birthDate.getTime())) return '—'
         let age = today.getFullYear() - birthDate.getFullYear()
         return age
     }
