@@ -3,7 +3,6 @@ import { AppContext } from '../context/AppContext'
 import { assets } from '../assets/assets'
 import axios from 'axios'
 import { toast } from 'react-toastify'
-import { animate } from 'animejs'
 import { useNavigate } from 'react-router-dom'
 
 const MyProfile = () => {
@@ -50,28 +49,6 @@ const MyProfile = () => {
             toast.error(error.message)
         }
 
-    }
-
-    const handleButtonMouseEnter = (e) => {
-        animate(e.currentTarget, {
-            scale: 1.05,
-            backgroundColor: '#5f6fff',
-            color: '#ffffff',
-            boxShadow: '0 10px 15px -3px rgba(95, 111, 255, 0.35)',
-            duration: 250,
-            easing: 'outQuad'
-        })
-    }
-
-    const handleButtonMouseLeave = (e) => {
-        animate(e.currentTarget, {
-            scale: 1,
-            backgroundColor: '#ffffff',
-            color: '#5f6fff',
-            boxShadow: '0 0px 0px rgba(0, 0, 0, 0)',
-            duration: 250,
-            easing: 'outQuad'
-        })
     }
 
     return userData ? (
@@ -147,8 +124,8 @@ const MyProfile = () => {
             <div className='mt-10'>
                 {
                     isEdit
-                        ? <button onMouseEnter={handleButtonMouseEnter} onMouseLeave={handleButtonMouseLeave} className='border border-primary text-primary bg-white px-8 py-2 rounded-full cursor-pointer' onClick={updateUserProfileData}>Save information</button>
-                        : <button onMouseEnter={handleButtonMouseEnter} onMouseLeave={handleButtonMouseLeave} className='border border-primary text-primary bg-white px-8 py-2 rounded-full cursor-pointer' onClick={() => setIsEdit(true)}>Edit</button>
+                        ? <button className='border border-primary text-primary bg-white px-8 py-2 rounded-full cursor-pointer transition-all duration-200 ease-out hover:bg-primary hover:text-white hover:scale-105 hover:shadow-md active:scale-95' onClick={updateUserProfileData}>Save information</button>
+                        : <button className='border border-primary text-primary bg-white px-8 py-2 rounded-full cursor-pointer transition-all duration-200 ease-out hover:bg-primary hover:text-white hover:scale-105 hover:shadow-md active:scale-95' onClick={() => setIsEdit(true)}>Edit</button>
                 }
             </div>
 

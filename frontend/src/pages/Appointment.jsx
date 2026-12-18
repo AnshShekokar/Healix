@@ -1,12 +1,10 @@
-import React, { useContext, useEffect, useState, useRef } from 'react'
-import { useParams } from 'react-router-dom'
+import React, { useContext, useEffect, useState } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
 import { assets } from '../assets/assets'
 import RelatedDoctors from '../components/RelatedDoctors'
 import axios from 'axios'
 import { toast } from 'react-toastify'
-import { useNavigate } from 'react-router-dom'
-import { animate, createTimeline } from 'animejs'
 
 const Appointment = () => {
 
@@ -20,10 +18,6 @@ const Appointment = () => {
   const [docSlots, setDocSlots] = useState([])
   const [slotIndex, setSlotIndex] = useState(0)
   const [slotTime, setSlotTime] = useState('')
-
-  const imageRef = useRef(null)
-  const infoRef = useRef(null)
-  const slotsRef = useRef(null)
 
   const fetchDocInfo = async () => {
     const docInfo = doctors.find(doc => doc._id === docId)
@@ -140,50 +134,6 @@ const Appointment = () => {
     }
   }, [docInfo])
 
-  useEffect(() => {
-    if (docInfo) {
-      if (imageRef.current) imageRef.current.style.opacity = '0'
-      if (infoRef.current) infoRef.current.style.opacity = '0'
-      if (slotsRef.current) slotsRef.current.style.opacity = '0'
-
-      const tl = createTimeline({
-        defaults: {
-          easing: 'outExpo',
-          duration: 900
-        }
-      })
-
-      tl.add(imageRef.current, {
-        scale: [0.96, 1],
-        opacity: [0, 1]
-      })
-      .add(infoRef.current, {
-        translateX: [35, 0],
-        opacity: [0, 1]
-      }, '-=750')
-      .add(slotsRef.current, {
-        translateY: [25, 0],
-        opacity: [0, 1]
-      }, '-=750')
-    }
-  }, [docInfo])
-
-  const handleSlotMouseEnter = (e) => {
-    animate(e.currentTarget, {
-      scale: 1.05,
-      duration: 250,
-      easing: 'outQuad'
-    })
-  }
-
-  const handleSlotMouseLeave = (e) => {
-    animate(e.currentTarget, {
-      scale: 1,
-      duration: 250,
-      easing: 'outQuad'
-    })
-  }
-
   if (doctorsLoading) {
     return (
       <div className='py-16 text-center text-gray-500 text-sm'>
@@ -206,12 +156,12 @@ const Appointment = () => {
   return docInfo ? (
     <div>
       {/* ---------- Doctor Details ----------- */}
-      <div className='flex flex-col sm:flex-row gap-4'>
-        <div ref={imageRef} className='opacity-0'>
+      <div className='flex flex-col sm:flex-row gap-4 animate-card-enter'>
+        <div>
           <img className='bg-primary w-full sm:max-w-72 rounded-lg' src={docInfo.image} alt="" />
         </div>
 
-        <div ref={infoRef} className='flex-1 border border-gray-400 rounded-lg p-8 py-7 bg-white mx-2 sm:mx-0 mt-[-80px] sm:mt-0 opacity-0'>
+        <div className='flex-1 border border-gray-400 rounded-lg p-8 py-7 bg-white mx-2 sm:mx-0 mt-[-80px] sm:mt-0'>
           {/* ----- Doc Info : name, degree, experience ----- */}
           <p className='flex items-center gap-2 text-2xl font-medium text-gray-900'>
             {docInfo.name} 
@@ -237,16 +187,14 @@ const Appointment = () => {
       </div>
 
       {/* ---------- Booking Slots ----------- */}
-      <div ref={slotsRef} className='sm:ml-72 sm:pl-4 mt-4 font-medium text-gray-700 opacity-0'>
+      <div className='sm:ml-72 sm:pl-4 mt-4 font-medium text-gray-700 animate-card-enter'>
         <p>Booking slots</p>
         <div className='flex gap-3 items-center w-full overflow-x-scroll mt-4 py-2'>
           {
             docSlots.length > 0 && docSlots.map((item, index) => (
-              <div 
-                onClick={() => setSlotIndex(index)} 
-                onMouseEnter={handleSlotMouseEnter}
-                onMouseLeave={handleSlotMouseLeave}
-                className={`text-center py-6 min-w-16 rounded-full cursor-pointer ${slotIndex === index ? 'bg-primary text-white' : 'border border-gray-200'}`} 
+              <div
+                onClick={() => setSlotIndex(index)}
+                className={`text-center py-6 min-w-16 rounded-full cursor-pointer select-none transition-all duration-150 ease-out hover:scale-105 active:scale-95 ${slotIndex === index ? 'bg-primary text-white shadow-sm' : 'border border-gray-200 hover:border-[#5f6fff] hover:bg-[#f0f4ff]'}`}
                 key={index}
               >
                 <p>{item[0] && daysOfWeek[item[0].datetime.getDay()]}</p>
@@ -259,11 +207,9 @@ const Appointment = () => {
         <div className='flex items-center gap-3 w-full overflow-x-scroll mt-4 py-2'>
           {docSlots.length > 0 && docSlots[slotIndex].length === 0 && <p className='text-gray-500'>No slots available</p>}
           {docSlots.length > 0 && docSlots[slotIndex].map((item, index) => (
-            <p 
-              onClick={() => setSlotTime(item.time)} 
-              onMouseEnter={handleSlotMouseEnter}
-              onMouseLeave={handleSlotMouseLeave}
-              className={`text-sm font-light flex-shrink-0 px-5 py-2 rounded-full cursor-pointer ${item.time === slotTime ? 'bg-primary text-white' : 'text-gray-400 border border-gray-300'}`} 
+            <p
+              onClick={() => setSlotTime(item.time)}
+              className={`text-sm font-light flex-shrink-0 px-5 py-2 rounded-full cursor-pointer select-none transition-all duration-150 ease-out hover:scale-105 active:scale-95 ${item.time === slotTime ? 'bg-primary text-white shadow-sm' : 'text-gray-500 border border-gray-300 hover:border-[#5f6fff] hover:bg-[#f0f4ff] hover:text-gray-900'}`}
               key={index}
             >
               {item.time}
@@ -271,7 +217,7 @@ const Appointment = () => {
           ))}
         </div>
 
-        <button onClick={bookAppointment} className='bg-primary text-white text-sm font-light px-14 py-3 rounded-full mt-6 hover:scale-105 transition-all duration-300'>Book an appointment</button>
+        <button onClick={bookAppointment} className='bg-primary text-white text-sm font-light px-14 py-3 rounded-full mt-6 cursor-pointer transition-all duration-200 ease-out hover:scale-105 hover:shadow-md active:scale-95'>Book an appointment</button>
       </div>
 
       {/* ---------- Related Doctors ----------- */}

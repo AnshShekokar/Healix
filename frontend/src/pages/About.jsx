@@ -15,48 +15,48 @@ const About = () => {
     const tl = createTimeline({
       defaults: {
         easing: 'outExpo',
-        duration: 1000
+        duration: 450
       }
     });
 
     tl.add(pageTitleRef.current, {
-      translateY: [30, 0],
+      translateY: [20, 0],
       opacity: [0, 1]
     })
     .add(introImgRef.current, {
-      translateX: [-50, 0],
+      translateX: [-30, 0],
       opacity: [0, 1]
-    }, '-=700')
+    }, '-=350')
     .add(introTextRef.current.children, {
-      translateY: [25, 0],
+      translateY: [16, 0],
       opacity: [0, 1],
-      delay: stagger(100)
-    }, '-=800');
+      delay: stagger(50)
+    }, '-=350');
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           animate(chooseTitleRef.current, {
-            translateY: [30, 0],
+            translateY: [20, 0],
             opacity: [0, 1],
-            duration: 800,
+            duration: 400,
             easing: 'outExpo'
           });
 
           const validCards = chooseCardsRef.current.filter(Boolean);
           animate(validCards, {
-            translateY: [40, 0],
+            translateY: [24, 0],
             opacity: [0, 1],
-            scale: [0.95, 1],
-            duration: 800,
-            delay: stagger(100, { start: 200 }),
+            scale: [0.97, 1],
+            duration: 400,
+            delay: stagger(50, { start: 80 }),
             easing: 'outExpo'
           });
 
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.05 });
 
     if (chooseSectionRef.current) {
       observer.observe(chooseSectionRef.current);
@@ -64,50 +64,6 @@ const About = () => {
 
     return () => observer.disconnect();
   }, []);
-
-  const handleCardMouseEnter = (e) => {
-    const card = e.currentTarget
-    const bTag = card.querySelector('b')
-    
-    animate(card, {
-      translateY: -12,
-      backgroundColor: '#5f6fff',
-      color: '#ffffff',
-      boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-      duration: 300,
-      easing: 'outQuad'
-    })
-
-    if (bTag) {
-      animate(bTag, {
-        color: '#ffffff',
-        duration: 300,
-        easing: 'outQuad'
-      })
-    }
-  }
-
-  const handleCardMouseLeave = (e) => {
-    const card = e.currentTarget
-    const bTag = card.querySelector('b')
-    
-    animate(card, {
-      translateY: 0,
-      backgroundColor: '#ffffff',
-      color: '#4b5563',
-      boxShadow: '0 0px 0px rgba(0, 0, 0, 0)',
-      duration: 300,
-      easing: 'outQuad'
-    })
-
-    if (bTag) {
-      animate(bTag, {
-        color: '#1f2937',
-        duration: 300,
-        easing: 'outQuad'
-      })
-    }
-  }
 
   return (
     <div>
@@ -130,32 +86,26 @@ const About = () => {
           <p>WHY <span className='text-gray-700 font-semibold'>CHOOSE US</span></p>
         </div>
 
-        <div className='flex flex-col md:flex-row mb-20 overflow-hidden'>
-          <div 
-            ref={el => chooseCardsRef.current[0] = el} 
-            onMouseEnter={handleCardMouseEnter}
-            onMouseLeave={handleCardMouseLeave}
-            className='border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] text-gray-600 bg-white cursor-pointer opacity-0'
+        <div className='flex flex-col md:flex-row mb-20 py-3'>
+          <div
+            ref={el => chooseCardsRef.current[0] = el}
+            className='group border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] text-gray-600 bg-white cursor-pointer opacity-0 transition-all duration-200 ease-out hover:-translate-y-2 hover:bg-primary hover:text-white hover:shadow-xl'
           >
-            <b className='text-gray-800'>Efficiency:</b>
+            <b className='text-gray-800 transition-colors duration-200 group-hover:text-white'>Efficiency:</b>
             <p>Streamlined appointment scheduling that fits into your busy lifestyle.</p>
           </div>
-          <div 
-            ref={el => chooseCardsRef.current[1] = el} 
-            onMouseEnter={handleCardMouseEnter}
-            onMouseLeave={handleCardMouseLeave}
-            className='border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] text-gray-600 bg-white cursor-pointer opacity-0'
+          <div
+            ref={el => chooseCardsRef.current[1] = el}
+            className='group border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] text-gray-600 bg-white cursor-pointer opacity-0 transition-all duration-200 ease-out hover:-translate-y-2 hover:bg-primary hover:text-white hover:shadow-xl'
           >
-            <b className='text-gray-800'>Convenience:</b>
+            <b className='text-gray-800 transition-colors duration-200 group-hover:text-white'>Convenience:</b>
             <p>Access to a network of trusted healthcare professionals in your area.</p>
           </div>
-          <div 
-            ref={el => chooseCardsRef.current[2] = el} 
-            onMouseEnter={handleCardMouseEnter}
-            onMouseLeave={handleCardMouseLeave}
-            className='border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] text-gray-600 bg-white cursor-pointer opacity-0'
+          <div
+            ref={el => chooseCardsRef.current[2] = el}
+            className='group border px-10 md:px-16 py-8 sm:py-16 flex flex-col gap-5 text-[15px] text-gray-600 bg-white cursor-pointer opacity-0 transition-all duration-200 ease-out hover:-translate-y-2 hover:bg-primary hover:text-white hover:shadow-xl'
           >
-            <b className='text-gray-800'>Personalization:</b>
+            <b className='text-gray-800 transition-colors duration-200 group-hover:text-white'>Personalization:</b>
             <p>Tailored recommendations and reminders to help you stay on top of your health.</p>
           </div>
         </div>

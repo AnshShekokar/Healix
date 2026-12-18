@@ -40,15 +40,15 @@ const Navbar = () => {
             animate(dropdownRef.current, {
                 opacity: [0, 1],
                 scale: [0.95, 1],
-                translateY: [-15, 0],
-                duration: 350,
-                easing: 'outElastic(1, .85)'
+                translateY: [-10, 0],
+                duration: 200,
+                easing: 'outQuad'
             })
 
             if (arrowRef.current) {
                 animate(arrowRef.current, {
                     rotate: 180,
-                    duration: 300,
+                    duration: 180,
                     easing: 'outQuad'
                 })
             }
@@ -56,8 +56,8 @@ const Navbar = () => {
             animate(dropdownRef.current, {
                 opacity: [1, 0],
                 scale: [1, 0.95],
-                translateY: [0, -15],
-                duration: 250,
+                translateY: [0, -10],
+                duration: 150,
                 easing: 'outQuad',
                 complete: () => {
                     if (dropdownRef.current) {
@@ -70,7 +70,7 @@ const Navbar = () => {
             if (arrowRef.current) {
                 animate(arrowRef.current, {
                     rotate: 0,
-                    duration: 300,
+                    duration: 180,
                     easing: 'outQuad'
                 })
             }
@@ -82,26 +82,6 @@ const Navbar = () => {
         setUserData(false)
         localStorage.removeItem('token')
         navigate('/login')
-    }
-
-    const handleCreateAccountMouseEnter = (e) => {
-        animate(e.currentTarget, {
-            scale: 1.05,
-            backgroundColor: '#4f5be6',
-            boxShadow: '0 10px 15px -3px rgba(95, 111, 255, 0.4)',
-            duration: 250,
-            easing: 'outQuad'
-        })
-    }
-
-    const handleCreateAccountMouseLeave = (e) => {
-        animate(e.currentTarget, {
-            scale: 1,
-            backgroundColor: '#5f6fff',
-            boxShadow: '0 0px 0px rgba(0, 0, 0, 0)',
-            duration: 250,
-            easing: 'outQuad'
-        })
     }
 
     return (
@@ -143,7 +123,7 @@ const Navbar = () => {
                                 </div>
                             </div>
                         </div>
-                        : <Link to='/login' onMouseEnter={handleCreateAccountMouseEnter} onMouseLeave={handleCreateAccountMouseLeave} className='bg-primary text-white px-8 py-3 rounded-full font-light hidden md:block cursor-pointer'>Create account</Link>
+                        : <Link to='/login' className='bg-primary text-white px-8 py-3 rounded-full font-light hidden md:block cursor-pointer transition-all duration-200 ease-out hover:scale-105 hover:bg-[#4f5be6] hover:shadow-md active:scale-95'>Create account</Link>
                 }
                 <img onClick={() => setShowMenu(true)} className='w-6 md:hidden' src={assets.menu_icon} alt="" />
 

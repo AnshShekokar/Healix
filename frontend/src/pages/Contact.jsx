@@ -1,57 +1,34 @@
 import React, { useEffect, useRef } from 'react'
 import { assets } from '../assets/assets'
-import { animate, createTimeline, stagger } from 'animejs'
+import { createTimeline, stagger } from 'animejs'
 
 const Contact = () => {
   const pageTitleRef = useRef(null)
   const imgRef = useRef(null)
   const infoRef = useRef(null)
-  const btnRef = useRef(null)
 
   useEffect(() => {
     const tl = createTimeline({
       defaults: {
         easing: 'outExpo',
-        duration: 1000
+        duration: 450
       }
     });
 
     tl.add(pageTitleRef.current, {
-      translateY: [30, 0],
+      translateY: [20, 0],
       opacity: [0, 1]
     })
     .add(imgRef.current, {
-      translateX: [-50, 0],
+      translateX: [-30, 0],
       opacity: [0, 1]
-    }, '-=700')
+    }, '-=350')
     .add(infoRef.current.children, {
-      translateY: [20, 0],
+      translateY: [14, 0],
       opacity: [0, 1],
-      delay: stagger(80)
-    }, '-=800');
+      delay: stagger(40)
+    }, '-=350');
   }, []);
-
-  const handleMouseEnter = () => {
-    animate(btnRef.current, {
-      scale: 1.05,
-      backgroundColor: '#000000',
-      color: '#ffffff',
-      boxShadow: '0 10px 20px -5px rgba(0, 0, 0, 0.25)',
-      duration: 300,
-      easing: 'outQuad'
-    })
-  }
-
-  const handleMouseLeave = () => {
-    animate(btnRef.current, {
-      scale: 1,
-      backgroundColor: '#ffffff',
-      color: '#000000',
-      boxShadow: '0 0px 0px rgba(0, 0, 0, 0)',
-      duration: 300,
-      easing: 'outQuad'
-    })
-  }
 
   return (
     <div>
@@ -68,11 +45,8 @@ const Contact = () => {
           <p className='text-gray-500 opacity-0'>Tel: +91-7974506515 <br /> Email: healix@gmail.com</p>
           <p className='font-semibold text-lg text-gray-600 opacity-0'>Careers at HEALIX</p>
           <p className='text-gray-500 opacity-0'>Learn more about our teams and job openings.</p>
-          <button 
-            ref={btnRef}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            className='border border-black px-8 py-4 text-sm opacity-0 bg-white'
+          <button
+            className='border border-black px-8 py-4 text-sm opacity-0 bg-white cursor-pointer transition-all duration-200 ease-out hover:bg-black hover:text-white hover:scale-105 hover:shadow-lg active:scale-95'
           >
             Explore Jobs
           </button>

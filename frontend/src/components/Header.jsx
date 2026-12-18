@@ -1,68 +1,39 @@
 import React, { useEffect, useRef } from 'react'
 import { assets } from '../assets/assets'
-import { animate, createTimeline } from 'animejs'
+import { createTimeline } from 'animejs'
 
 const Header = () => {
     const titleRef = useRef(null)
     const infoRef = useRef(null)
     const btnRef = useRef(null)
-    const arrowRef = useRef(null)
     const imgRef = useRef(null)
 
     useEffect(() => {
         const tl = createTimeline({
             defaults: {
                 easing: 'outExpo',
-                duration: 1000
+                duration: 450
             }
         });
 
         tl.add(titleRef.current, {
-            translateY: [45, 0],
+            translateY: [25, 0],
             opacity: [0, 1]
         })
         .add(infoRef.current, {
-            translateY: [30, 0],
+            translateY: [18, 0],
             opacity: [0, 1]
-        }, '-=800')
+        }, '-=350')
         .add(btnRef.current, {
-            translateY: [20, 0],
+            translateY: [14, 0],
             opacity: [0, 1]
-        }, '-=800')
+        }, '-=350')
         .add(imgRef.current, {
-            translateX: [50, 0],
+            translateX: [30, 0],
             opacity: [0, 1],
-            scale: [0.95, 1]
-        }, '-=1000');
+            scale: [0.97, 1]
+        }, '-=450');
     }, []);
-
-    const handleMouseEnter = () => {
-        animate(btnRef.current, {
-            scale: 1.05,
-            boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.15)',
-            duration: 350,
-            easing: 'outQuad'
-        });
-        animate(arrowRef.current, {
-            translateX: 6,
-            duration: 400,
-            easing: 'outElastic(1, .6)'
-        });
-    };
-
-    const handleMouseLeave = () => {
-        animate(btnRef.current, {
-            scale: 1,
-            boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-            duration: 300,
-            easing: 'outQuad'
-        });
-        animate(arrowRef.current, {
-            translateX: 0,
-            duration: 300,
-            easing: 'outQuad'
-        });
-    };
 
     return (
         <div className='flex flex-col md:flex-row flex-wrap bg-primary rounded-lg px-6 md:px-10 lg:px-20 overflow-hidden'>
@@ -77,14 +48,12 @@ const Header = () => {
                         Simply browse through our extensive list of trusted doctors, <br className='hidden sm:block' /> schedule your appointment hassle-free.
                     </p>
                 </div>
-                <a 
-                    ref={btnRef} 
-                    href="#speciality" 
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
-                    className='flex items-center gap-2 bg-white px-8 py-3 rounded-full text-gray-600 text-sm m-auto md:m-0 opacity-0 shadow-sm'
+                <a
+                    ref={btnRef}
+                    href="#speciality"
+                    className='group flex items-center gap-2 bg-white px-8 py-3 rounded-full text-gray-600 text-sm m-auto md:m-0 opacity-0 shadow-sm transition-all duration-200 ease-out hover:scale-105 hover:shadow-lg active:scale-95'
                 >
-                    Book appointment <img ref={arrowRef} className='w-3' src={assets.arrow_icon} alt="" />
+                    Book appointment <img className='w-3 transition-transform duration-200 ease-out group-hover:translate-x-1.5' src={assets.arrow_icon} alt="" />
                 </a>
             </div>
             {/*-------- Right Side -------*/}
