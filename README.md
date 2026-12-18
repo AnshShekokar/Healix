@@ -6,6 +6,16 @@ Healix is a full-stack, enterprise-grade healthcare web application designed to 
 
 The platform brings together patients, medical professionals, and administrators under a single unified portal. By leveraging modern web technologies, secure payment gateways, and cloud storage, Healix ensures a frictionless healthcare experience from finding a doctor to making a secure payment.
 
+### 🌐 Live Demo
+
+| Service | URL | Description |
+| :--- | :--- | :--- |
+| **Patient Portal** | [https://healix-16ym.onrender.com](https://healix-16ym.onrender.com) | Browse doctors by speciality, view live-synced slots, book appointments, and pay via Razorpay |
+| **Admin & Doctor Portal** | [https://healix-admin-ty3d.onrender.com](https://healix-admin-ty3d.onrender.com) | Manage doctors, track all bookings, update availability, and view doctor earnings |
+| **Backend API Health** | [https://prescripto-backend-l6z8.onrender.com/api/health](https://prescripto-backend-l6z8.onrender.com/api/health) | Express API & MongoDB Atlas connection health check |
+
+> **Note:** Hosted on Render's free tier—if the backend has been idle for 15+ minutes, the initial data fetch can take ~30–60 seconds to wake the service up. You can create a test patient account directly via **Sign Up** on the Patient Portal.
+
 ---
 
 # The Problem
