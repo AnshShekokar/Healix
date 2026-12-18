@@ -16,18 +16,20 @@ const AppContextProvider = (props) => {
     const [token, setToken] = useState(localStorage.getItem('token') ? localStorage.getItem('token') : '')
     const [userData, setUserData] = useState(false)
 
-    const getDoctorsData = async () => {
-        setDoctorsLoading(true)
-        setSlowLoading(false)
-        setDoctorsError('')
-        const slowTimer = setTimeout(() => setSlowLoading(true), 4000)
+    const getDoctorsData = async (silent = false) => {
+        if (!silent) {
+            setDoctorsLoading(true)
+            setSlowLoading(false)
+            setDoctorsError('')
+        }
+        const slowTimer = !silent ? setTimeout(() => setSlowLoading(true), 4000) : null
 
         try {
 
             const { data } = await axios.get(backendUrl + '/api/doctor/list')
             if (data.success) {
                 setDoctors(data.doctors)
-            } else {
+            } else if (!silent) {
                 const msg = data.message || 'Failed to load doctors'
                 setDoctorsError(msg)
                 toast.error(msg)
@@ -35,13 +37,17 @@ const AppContextProvider = (props) => {
 
         } catch (error) {
             console.log(error)
-            const msg = error?.response?.data?.message || error.message || 'Unable to reach server'
-            setDoctorsError(msg)
-            toast.error(msg)
+            if (!silent) {
+                const msg = error?.response?.data?.message || error.message || 'Unable to reach server'
+                setDoctorsError(msg)
+                toast.error(msg)
+            }
         } finally {
-            clearTimeout(slowTimer)
-            setSlowLoading(false)
-            setDoctorsLoading(false)
+            if (slowTimer) clearTimeout(slowTimer)
+            if (!silent) {
+                setSlowLoading(false)
+                setDoctorsLoading(false)
+            }
         }
     }
 

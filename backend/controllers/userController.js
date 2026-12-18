@@ -6,6 +6,7 @@ import { v2 as cloudinary } from 'cloudinary'
 import doctorModel from '../models/doctorModel.js'
 import appointmentModel from '../models/appointmentModel.js'
 import razorpay from 'razorpay'
+import { getSlotTimeVariants, releaseBookedSlot } from '../utils/slotTime.js'
 
 // API to register user
 const registerUser = async (req, res) => {
@@ -135,46 +136,60 @@ const bookAppointment = async (req, res) => {
         const { docId, slotDate, slotTime } = req.body
         const userId = req.userId
 
-        const docData = await doctorModel.findById(docId).select('-password')
+        if (!docId || !slotDate || !slotTime) {
+            return res.json({ success: false, message: 'Missing booking details' })
+        }
 
-        if (!docData.available) {
+        const timeVariants = getSlotTimeVariants(slotTime)
+        const canonicalSlotTime = timeVariants[0]
+
+        const existingDoc = await doctorModel.findById(docId).select('available')
+        if (!existingDoc) {
+            return res.json({ success: false, message: 'Doctor not found' })
+        }
+        if (!existingDoc.available) {
             return res.json({ success: false, message: 'Doctor not available' })
         }
 
-        let slots_booked = docData.slots_booked
+        // Atomically reserve the slot only if no equivalent time format is already booked
+        const docData = await doctorModel.findOneAndUpdate(
+            {
+                _id: docId,
+                available: true,
+                [`slots_booked.${slotDate}`]: { $nin: timeVariants }
+            },
+            {
+                $push: { [`slots_booked.${slotDate}`]: canonicalSlotTime }
+            },
+            { new: true }
+        ).select('-password')
 
-        // checking for slot availability
-        if (slots_booked[slotDate]) {
-            if (slots_booked[slotDate].includes(slotTime)) {
-                return res.json({ success: false, message: 'Slot not available' })
-            } else {
-                slots_booked[slotDate].push(slotTime)
-            }
-        } else {
-            slots_booked[slotDate] = []
-            slots_booked[slotDate].push(slotTime)
+        if (!docData) {
+            return res.json({ success: false, message: 'Slot not available' })
         }
 
         const userData = await userModel.findById(userId).select('-password')
-
-        delete docData.slots_booked
+        const docSnapshot = docData.toObject()
+        delete docSnapshot.slots_booked
 
         const appointmentData = {
             userId,
             docId,
             userData,
-            docData,
+            docData: docSnapshot,
             amount: docData.fees,
-            slotTime,
+            slotTime: canonicalSlotTime,
             slotDate,
             date: Date.now()
         }
 
-        const newAppointment = new appointmentModel(appointmentData)
-        await newAppointment.save()
-
-        // save new slots data in docData
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        try {
+            const newAppointment = new appointmentModel(appointmentData)
+            await newAppointment.save()
+        } catch (saveError) {
+            await releaseBookedSlot(doctorModel, docId, slotDate, canonicalSlotTime)
+            throw saveError
+        }
 
         res.json({ success: true, message: 'Appointment Booked' })
 
@@ -216,16 +231,8 @@ const cancelAppointment = async (req, res) => {
         await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
 
         // releasing doctor slot
-
         const { docId, slotDate, slotTime } = appointmentData
-
-        const doctorData = await doctorModel.findById(docId)
-
-        let slots_booked = doctorData.slots_booked
-
-        slots_booked[slotDate] = slots_booked[slotDate].filter(e => e !== slotTime)
-
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        await releaseBookedSlot(doctorModel, docId, slotDate, slotTime)
 
         res.json({ success: true, message: 'Appointment Cancelled' })
 

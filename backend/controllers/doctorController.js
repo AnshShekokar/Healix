@@ -2,6 +2,7 @@ import doctorModel from "../models/doctorModel.js";
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import appointmentModel from "../models/appointmentModel.js";
+import { releaseBookedSlot } from "../utils/slotTime.js";
 
 const changeAvailability = async (req, res) => {
     try {
@@ -25,6 +26,21 @@ const doctorList = async (req, res) => {
 
         res.json({ success: true, doctors })
 
+    } catch (error) {
+        console.log(error)
+        res.json({ success: false, message: error.message })
+    }
+}
+
+// API to fetch fresh availability and booked slots for a single doctor
+const doctorSlots = async (req, res) => {
+    try {
+        const { docId } = req.params
+        const doc = await doctorModel.findById(docId).select(['available', 'slots_booked'])
+        if (!doc) {
+            return res.status(404).json({ success: false, message: 'Doctor not found' })
+        }
+        res.json({ success: true, available: doc.available, slots_booked: doc.slots_booked || {} })
     } catch (error) {
         console.log(error)
         res.json({ success: false, message: error.message })
@@ -105,6 +121,7 @@ const appointmentCancel = async (req, res) => {
 
         if (appointmentData && appointmentData.docId === docId) {
             await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
+            await releaseBookedSlot(doctorModel, appointmentData.docId, appointmentData.slotDate, appointmentData.slotTime)
             return res.json({ success: true, message: 'Appointment Cancelled' })
         } else {
             return res.json({ success: false, message: 'Cancellation Failed' })
@@ -190,6 +207,7 @@ const updateDoctorProfile = async (req, res) => {
 export {
     changeAvailability,
     doctorList,
+    doctorSlots,
     loginDoctor,
     appointmentsDoctor,
     appointmentCancel,

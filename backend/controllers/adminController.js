@@ -5,6 +5,7 @@ import { v2 as cloudinary } from "cloudinary";
 import doctorModel from "../models/doctorModel.js";
 import appointmentModel from "../models/appointmentModel.js";
 import userModel from "../models/userModel.js";
+import { releaseBookedSlot } from "../utils/slotTime.js";
 
 // API for adding doctor
 const addDoctor = async (req, res) => {
@@ -139,16 +140,8 @@ const appointmentCancel = async (req, res) => {
         await appointmentModel.findByIdAndUpdate(appointmentId, { cancelled: true })
 
         // releasing doctor slot
-
         const { docId, slotDate, slotTime } = appointmentData
-
-        const doctorData = await doctorModel.findById(docId)
-
-        let slots_booked = doctorData.slots_booked
-
-        slots_booked[slotDate] = slots_booked[slotDate].filter(e => e !== slotTime)
-
-        await doctorModel.findByIdAndUpdate(docId, { slots_booked })
+        await releaseBookedSlot(doctorModel, docId, slotDate, slotTime)
 
         res.json({ success: true, message: 'Appointment Cancelled' })
 
