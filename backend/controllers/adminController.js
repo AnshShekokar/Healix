@@ -91,6 +91,53 @@ const listDoctors = async (req, res) => {
     }
 }
 
+// API for updating existing doctor details (Admin only)
+const updateDoctor = async (req, res) => {
+    try {
+        const { docId, name, speciality, degree, experience, about } = req.body
+        const imageFile = req.file
+
+        if (!docId) {
+            return res.status(400).json({ success: false, message: "Doctor ID is required" })
+        }
+
+        const existingDoctor = await doctorModel.findById(docId)
+        if (!existingDoctor) {
+            return res.status(404).json({ success: false, message: "Doctor not found" })
+        }
+
+        const trimmedName = typeof name === 'string' ? name.trim() : existingDoctor.name
+        const trimmedSpeciality = typeof speciality === 'string' ? speciality.trim() : existingDoctor.speciality
+        const trimmedDegree = typeof degree === 'string' ? degree.trim() : existingDoctor.degree
+        const trimmedExperience = typeof experience === 'string' ? experience.trim() : existingDoctor.experience
+        const trimmedAbout = typeof about === 'string' ? about.trim() : existingDoctor.about
+
+        if (!trimmedName || !trimmedSpeciality || !trimmedDegree || !trimmedExperience || !trimmedAbout) {
+            return res.json({ success: false, message: "Please fill in all doctor profile fields" })
+        }
+
+        const updatePayload = {
+            name: trimmedName,
+            speciality: trimmedSpeciality,
+            degree: trimmedDegree,
+            experience: trimmedExperience,
+            about: trimmedAbout,
+        }
+
+        if (imageFile) {
+            const imageUpload = await cloudinary.uploader.upload(imageFile.path, { resource_type: "image" })
+            updatePayload.image = imageUpload.secure_url
+        }
+
+        const updatedDoctor = await doctorModel.findByIdAndUpdate(docId, updatePayload, { new: true }).select('-password')
+
+        res.json({ success: true, message: "Doctor updated successfully", doctor: updatedDoctor })
+    } catch (error) {
+        console.log(error)
+        res.json({ success: false, message: error.message })
+    }
+}
+
 // API for removing doctor
 const removeDoctor = async (req, res) => {
     try {
@@ -174,4 +221,4 @@ const adminDashboard = async (req, res) => {
     }
 }
 
-export { addDoctor, login, listDoctors, removeDoctor, changeAvailability, appointmentsAdmin, appointmentCancel, adminDashboard }
+export { addDoctor, updateDoctor, login, listDoctors, removeDoctor, changeAvailability, appointmentsAdmin, appointmentCancel, adminDashboard }

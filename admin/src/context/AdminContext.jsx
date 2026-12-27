@@ -25,6 +25,23 @@ const AdminContextProvider = (props) => {
         }
     }
 
+    const updateDoctor = async (formData) => {
+        try {
+            const { data } = await axios.post(backendUrl + '/api/admin/update-doctor', formData, { headers: { aToken } });
+            if (data.success) {
+                toast.success(data.message);
+                await getAllDoctors();
+                return true;
+            } else {
+                toast.error(data.message);
+                return false;
+            }
+        } catch (error) {
+            toast.error(error?.response?.data?.message || error.message);
+            return false;
+        }
+    }
+
     const changeAvailability = async (docId) => {
         const prevDoctors = doctors;
         setDoctors((prev) =>
@@ -111,6 +128,7 @@ const AdminContextProvider = (props) => {
         aToken, setAToken,
         backendUrl,
         doctors, getAllDoctors,
+        updateDoctor,
         changeAvailability,
         appointments, setAppointments,
         getAllAppointments,

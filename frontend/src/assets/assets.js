@@ -100,7 +100,7 @@ export const doctors = [
         speciality: 'General physician',
         degree: 'MBBS',
         experience: '4 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Richard James is dedicated to comprehensive primary care, focusing on preventive checkups, early diagnosis, and personalized long-term health plans for adults and families.',
         fees: 50,
         address: {
             line1: '17th Cross, Richmond',
@@ -114,7 +114,7 @@ export const doctors = [
         speciality: 'Gynecologist',
         degree: 'MBBS',
         experience: '3 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Emily Larson provides compassionate women\'s healthcare, specializing in routine gynecological screenings, reproductive wellness, and thoughtful prenatal guidance.',
         fees: 60,
         address: {
             line1: '27th Cross, Richmond',
@@ -128,7 +128,7 @@ export const doctors = [
         speciality: 'Dermatologist',
         degree: 'MBBS',
         experience: '1 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Sarah Patel focuses on clinical and preventive dermatology, helping patients manage acne, eczema, allergies, and everyday skin and hair health with evidence-based care.',
         fees: 30,
         address: {
             line1: '37th Cross, Richmond',
@@ -142,7 +142,7 @@ export const doctors = [
         speciality: 'Pediatricians',
         degree: 'MBBS',
         experience: '2 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Christopher Lee offers gentle, family-centered pediatric care, supporting infants, children, and adolescents through wellness visits, immunizations, and early development milestones.',
         fees: 40,
         address: {
             line1: '47th Cross, Richmond',
@@ -156,7 +156,7 @@ export const doctors = [
         speciality: 'Neurologist',
         degree: 'MBBS',
         experience: '4 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Jennifer Garcia specializes in diagnosing and managing neurological conditions including migraines, nerve disorders, sleep disturbances, and movement-related symptoms.',
         fees: 50,
         address: {
             line1: '57th Cross, Richmond',
@@ -170,7 +170,7 @@ export const doctors = [
         speciality: 'Gastroenterologist',
         degree: 'MBBS',
         experience: '4 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Andrew Williams delivers focused digestive and liver care, evaluating acid reflux, IBS, nutritional concerns, and preventive gastrointestinal screenings with clarity and empathy.',
         fees: 50,
         address: {
             line1: '57th Cross, Richmond',
@@ -184,7 +184,7 @@ export const doctors = [
         speciality: 'General physician',
         degree: 'MBBS',
         experience: '4 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Christopher Davis brings a thorough, patient-first approach to general medicine, emphasizing routine health screenings, chronic condition management, and practical preventive care.',
         fees: 50,
         address: {
             line1: '17th Cross, Richmond',
@@ -198,7 +198,7 @@ export const doctors = [
         speciality: 'Gynecologist',
         degree: 'MBBS',
         experience: '3 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Timothy White supports patients across all stages of gynecological health, offering clear counseling on menstrual health, fertility concerns, and routine preventive examinations.',
         fees: 60,
         address: {
             line1: '27th Cross, Richmond',
@@ -212,7 +212,7 @@ export const doctors = [
         speciality: 'Dermatologist',
         degree: 'MBBS',
         experience: '1 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Ava Mitchell delivers thoughtful dermatological evaluations covering common skin conditions, scalp concerns, sun-damage prevention, and tailored daily skincare regimens.',
         fees: 30,
         address: {
             line1: '37th Cross, Richmond',
@@ -226,7 +226,7 @@ export const doctors = [
         speciality: 'Pediatricians',
         degree: 'MBBS',
         experience: '2 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Jeffrey King partners closely with parents to keep children thriving, addressing seasonal illnesses, growth tracking, vaccinations, and pediatric preventive medicine.',
         fees: 40,
         address: {
             line1: '47th Cross, Richmond',
@@ -240,7 +240,7 @@ export const doctors = [
         speciality: 'Neurologist',
         degree: 'MBBS',
         experience: '4 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Zoe Kelly combines attentive listening with structured neurological assessment to help patients navigate chronic headaches, dizziness, memory concerns, and neuropathy.',
         fees: 50,
         address: {
             line1: '57th Cross, Richmond',
@@ -254,7 +254,7 @@ export const doctors = [
         speciality: 'Gastroenterologist',
         degree: 'MBBS',
         experience: '4 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Patrick Harris treats a wide spectrum of gastrointestinal concerns, prioritizing accurate diagnosis, digestive wellness, and sustainable lifestyle and dietary guidance.',
         fees: 50,
         address: {
             line1: '57th Cross, Richmond',
@@ -268,7 +268,7 @@ export const doctors = [
         speciality: 'General physician',
         degree: 'MBBS',
         experience: '4 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Chloe Evans provides approachable primary care centered on early detection, acute illness management, and collaborative health planning tailored to each patient\'s lifestyle.',
         fees: 50,
         address: {
             line1: '17th Cross, Richmond',
@@ -282,7 +282,7 @@ export const doctors = [
         speciality: 'Gynecologist',
         degree: 'MBBS',
         experience: '3 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Ryan Martinez is committed to respectful, evidence-based gynecological care, guiding patients through annual wellness checks, hormonal balance, and reproductive health questions.',
         fees: 60,
         address: {
             line1: '27th Cross, Richmond',
@@ -296,7 +296,7 @@ export const doctors = [
         speciality: 'Dermatologist',
         degree: 'MBBS',
         experience: '1 Years',
-        about: 'Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies. Dr. Davis has a strong commitment to delivering comprehensive medical care, focusing on preventive medicine, early diagnosis, and effective treatment strategies.',
+        about: 'Dr. Amelia Hill helps patients achieve healthy, resilient skin through careful diagnosis of rashes, acne, and sensitivity issues paired with clear, practical treatment plans.',
         fees: 30,
         address: {
             line1: '37th Cross, Richmond',
