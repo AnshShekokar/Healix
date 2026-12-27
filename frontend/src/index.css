@@ -1,46 +1,128 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-    font-family: Outfit;
+:root {
+  --hx-alabaster: #FBF8F3;
+  --hx-oat: #F3EDE3;
+  --hx-sage: #EEF5F1;
+  --hx-pine: #0F4C45;
+  --hx-pine-deep: #0E2E2A;
+  --hx-terracotta: #E05A47;
+  --hx-marigold: #E9A23B;
+  --hx-eucalyptus: #2F7A5E;
+  --hx-cerulean: #2E6F95;
+  --hx-ink: #162421;
+  --hx-muted: #52645F;
+  --hx-line: #E4DDD0;
 }
 
-/* Navbar Underline Hover & Active Transitions */
-.custom-navbar a {
-    position: relative;
+@layer base {
+  html {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--hx-alabaster);
+    color: var(--hx-ink);
+  }
+
+  body {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    background-color: var(--hx-alabaster);
+    color: var(--hx-ink);
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
-.custom-navbar a hr {
-    display: block;
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+.font-editorial {
+  font-family: "Fraunces", Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft botanical linen paper washes — completely distinct from tech grid SaaS */
+.bg-botanical-wash {
+  background-color: #FBF8F3;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 88% 14%, rgba(224, 90, 71, 0.11), transparent 60%),
+    radial-gradient(ellipse 55% 48% at 10% 82%, rgba(61, 139, 110, 0.12), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 50% 45%, rgba(233, 162, 59, 0.06), transparent 65%);
+}
+
+.bg-paper-grain {
+  background-image: radial-gradient(rgba(22, 36, 33, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Editorial underline link */
+.hx-nav-link {
+  position: relative;
+}
+.hx-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: #E05A47;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hx-nav-link:hover::after,
+.hx-nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Organic subtle settle animation */
+@keyframes organicRise {
+  from {
     opacity: 0;
-}
-
-.custom-navbar a:hover hr,
-.custom-navbar a.active hr {
-    transform: scaleX(1);
+    transform: translateY(14px);
+  }
+  to {
     opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+.hx-rise {
+  animation: organicRise 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean warm scrollbar */
 ::-webkit-scrollbar {
-    @apply hidden
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EDE3;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 76, 69, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 76, 69, 0.48);
 }
 
-@keyframes fadeInUpFast {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.animate-card-enter {
-    animation: fadeInUpFast 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@media (prefers-reduced-motion: reduce) {
+  .hx-rise {
+    animation: none !important;
+  }
 }

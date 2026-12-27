@@ -1,36 +1,49 @@
 import { useContext } from 'react'
-import { assets } from '../assets/assets'
+import { useLocation } from 'react-router-dom'
+import { ShieldCheck, Stethoscope } from 'lucide-react'
 import { AdminContext } from '../context/AdminContext'
-import { useNavigate } from 'react-router-dom'
 import { DoctorContext } from '../context/DoctorContext'
 
+const routeTitles = {
+  '/admin-dashboard': 'Clinic Overview',
+  '/all-appointments': 'All Appointments',
+  '/add-doctor': 'Onboard Physician',
+  '/doctor-list': 'Medical Roster',
+  '/doctor-dashboard': 'Practice Overview',
+  '/doctor-appointments': 'Patient Queue',
+  '/doctor-profile': 'Physician Profile',
+}
+
 const Navbar = () => {
+  const { aToken } = useContext(AdminContext)
+  const { dToken } = useContext(DoctorContext)
+  const { pathname } = useLocation()
 
-    const { aToken, setAToken } = useContext(AdminContext)
-    const { dToken, setDToken } = useContext(DoctorContext)
-    const navigate = useNavigate()
+  const title = routeTitles[pathname] || 'Healix Ledger'
 
-    const logout = () => {
-        navigate('/')
-        if (aToken) {
-            setAToken('')
-            localStorage.removeItem('aToken')
-        }
-        if (dToken) {
-            setDToken('')
-            localStorage.removeItem('dToken')
-        }
-    }
+  return (
+    <header className="sticky top-0 z-30 h-[64px] bg-[#F6F2EB]/95 backdrop-blur-md border-b border-[#E4DDD0] px-5 sm:px-8 flex items-center justify-between">
+      <div className="flex items-center gap-3 min-w-0">
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#52645F] hidden sm:inline">
+          Healix Ledger /
+        </span>
+        <span className="font-editorial text-lg font-medium text-[#162421] truncate">
+          {title}
+        </span>
+      </div>
 
-    return (
-        <div className='flex justify-between items-center px-4 sm:px-10 py-3 border-b bg-white'>
-            <div className='flex items-center gap-2 text-xs'>
-                <img className='w-36 sm:w-40 cursor-pointer' src={assets.admin_logo} alt="" />
-                <p className='border px-2.5 py-0.5 rounded-full border-gray-500 text-gray-600'>{aToken ? 'Admin' : 'Doctor'}</p>
-            </div>
-            <button onClick={logout} className='bg-primary text-white text-sm px-10 py-2 rounded-full cursor-pointer logout-btn'>Logout</button>
-        </div>
-    )
+      <span
+        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold border ${
+          aToken
+            ? 'bg-[#EEF5F1] border-[#CFE0D6] text-[#0F4C45]'
+            : 'bg-[#FCEEEB] border-[#F2C9C2] text-[#C84735]'
+        }`}
+      >
+        {aToken ? <ShieldCheck className="size-3.5" /> : <Stethoscope className="size-3.5" />}
+        {aToken ? 'Administrator' : dToken ? 'Physician' : 'Staff'}
+      </span>
+    </header>
+  )
 }
 
 export default Navbar

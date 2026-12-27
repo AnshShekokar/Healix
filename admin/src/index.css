@@ -1,50 +1,73 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #5f6FFF;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-alabaster: #FBF8F3;
+  --color-linen: #F6F2EB;
+  --color-oat: #EFE8DC;
+  --color-sage: #EEF5F1;
+  --color-pine: #0F4C45;
+  --color-pine-deep: #0B3530;
+  --color-terracotta: #E05A47;
+  --color-marigold: #E9A23B;
+  --color-eucalyptus: #2F7A5E;
+  --color-cerulean: #2E6F95;
+  --color-ink: #162421;
+  --color-muted: #52645F;
+  --color-sandline: #E4DDD0;
 }
 
-body {
-  margin: 0;
-  font-family: 'Outfit', sans-serif;
-  background-color: #F8F9FD;
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #F6F2EB;
+    color: #162421;
+    margin: 0;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
-/* Sidebar NavLink Hover Transitions */
-.sidebar-link {
-  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.25s ease, border-color 0.25s ease;
+.font-editorial {
+  font-family: "Fraunces", Georgia, serif;
+  font-optical-sizing: auto;
 }
 
-.sidebar-link:hover {
-  transform: translateX(6px);
-  background-color: #f2f3ff;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.sidebar-link.active:hover {
-  transform: translateX(0); /* prevent shifting on already active link */
+@keyframes organicRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Logout Button Hover Animation */
-.logout-btn {
-  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+.hx-rise {
+  animation: organicRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.logout-btn:hover {
-  transform: scale(1.05);
-  background-color: #4f5be6; /* deeper brand blue */
-  box-shadow: 0 10px 15px -3px rgba(95, 111, 255, 0.4);
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
 }
-
-/* Doctor Profile Edit/Save Button Hover Animation */
-.profile-btn {
-  color: #5f6fff !important;
-  background-color: #ffffff !important;
-  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+::-webkit-scrollbar-track {
+  background: #EFE8DC;
 }
-
-.profile-btn:hover {
-  transform: scale(1.05) !important;
-  background-color: #5f6fff !important;
-  color: #ffffff !important;
-  box-shadow: 0 10px 15px -3px rgba(95, 111, 255, 0.35) !important;
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 76, 69, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 76, 69, 0.45);
 }

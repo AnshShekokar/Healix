@@ -1,44 +1,79 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { AppContext } from '../context/AppContext'
 import { useNavigate } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import { AppContext } from '../context/AppContext'
 
 const RelatedDoctors = ({ speciality, docId }) => {
+  const { doctors } = useContext(AppContext)
+  const navigate = useNavigate()
+  const [relDoc, setRelDoc] = useState([])
 
-    const { doctors } = useContext(AppContext)
-    const navigate = useNavigate()
+  useEffect(() => {
+    if (doctors.length > 0 && speciality) {
+      setRelDoc(doctors.filter((doc) => doc.speciality === speciality && doc._id !== docId))
+    }
+  }, [doctors, speciality, docId])
 
-    const [relDoc, setRelDoc] = useState([])
+  if (relDoc.length === 0) return null
 
-    useEffect(() => {
-        if (doctors.length > 0 && speciality) {
-            const doctorsData = doctors.filter((doc) => doc.speciality === speciality && doc._id !== docId)
-            setRelDoc(doctorsData)
-        }
-    }, [doctors, speciality, docId])
-
-    return (
-        <div className='flex flex-col items-center gap-4 my-16 text-gray-900 md:mx-10'>
-            <h1 className='text-3xl font-medium'>Related Doctors</h1>
-            <p className='sm:w-1/3 text-center text-sm'>Simply browse through our extensive list of trusted doctors.</p>
-            <div className='w-full grid grid-cols-auto gap-4 pt-5 gap-y-6 px-3 sm:px-0'>
-                {relDoc.slice(0, 5).map((item) => (
-                    <div onClick={() => { navigate(`/appointment/${item._id}`); window.scrollTo(0, 0) }} className='group border border-blue-200 rounded-xl overflow-hidden cursor-pointer bg-white transition-all duration-200 ease-out hover:-translate-y-2 hover:shadow-lg hover:border-[#5f6fff]/60 active:scale-[0.98]' key={item._id}>
-                        <div className='bg-blue-50 overflow-hidden'>
-                            <img className='w-full transition-transform duration-200 ease-out group-hover:scale-[1.04]' src={item.image} alt={item.name} />
-                        </div>
-                        <div className='p-4'>
-                            <div className={`flex items-center gap-2 text-sm text-center ${item.available ? 'text-green-500' : 'text-gray-500'}`}>
-                                <p className={`w-2 h-2 ${item.available ? 'bg-green-500' : 'bg-gray-500'} rounded-full`}></p><p>{item.available ? 'Available' : 'Not Available'}</p>
-                            </div>
-                            <p className='text-gray-900 text-lg font-medium'>{item.name}</p>
-                            <p className='text-gray-600 text-sm'>{item.speciality}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            <button onClick={() => { navigate('/doctors'); window.scrollTo(0, 0) }} className='bg-blue-50 text-gray-600 px-12 py-3 rounded-full mt-10 hover:scale-105 transition-all duration-300'>more</button>
+  return (
+    <section className="mt-20 pt-12 border-t border-[#E4DDD0]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#E05A47] mb-2">Same Department</p>
+          <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#162421]">
+            More <em className="italic text-[#0F4C45]">{speciality}</em> specialists
+          </h2>
         </div>
-    )
+        <button
+          onClick={() => {
+            navigate('/doctors')
+            window.scrollTo(0, 0)
+          }}
+          className="inline-flex items-center gap-2 border-b border-[#0F4C45] pb-1 text-sm font-semibold text-[#0F4C45] hover:text-[#E05A47] hover:border-[#E05A47] transition-colors self-start"
+        >
+          View all doctors <ArrowRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        {relDoc.slice(0, 5).map((item) => (
+          <article
+            key={item._id}
+            onClick={() => {
+              navigate(`/appointment/${item._id}`)
+              window.scrollTo(0, 0)
+            }}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                navigate(`/appointment/${item._id}`)
+                window.scrollTo(0, 0)
+              }
+            }}
+            className="group flex flex-col rounded-t-[2rem] rounded-b-2xl border border-[#DDD4C4] bg-white overflow-hidden cursor-pointer hover:border-[#0F4C45]/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+          >
+            <div className="relative bg-[#E4ECE7] aspect-[4/4.3] overflow-hidden">
+              <img className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" src={item.image} alt={item.name} />
+              <span
+                className={`absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold bg-[#FBF8F3]/95 border ${
+                  item.available ? 'border-[#2F7A5E]/30 text-[#2F7A5E]' : 'border-[#D1C7B6] text-[#52645F]'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${item.available ? 'bg-[#2F7A5E]' : 'bg-[#9CA6A2]'}`} />
+                {item.available ? 'Available' : 'Booked'}
+              </span>
+            </div>
+            <div className="p-4">
+              <h3 className="font-editorial text-base font-medium text-[#162421] truncate">{item.name}</h3>
+              <p className="text-xs text-[#52645F] mt-0.5">{item.speciality}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 export default RelatedDoctors
