@@ -1,7 +1,6 @@
 import React from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
+import HealixToast from './components/HealixToast'
 import Home from './pages/Home'
 import Doctors from './pages/Doctors'
 import Login from './pages/Login'
@@ -19,7 +18,7 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-[#FBF8F3] text-[#162421] flex flex-col">
-      <ToastContainer position="bottom-right" theme="light" autoClose={3000} />
+      <HealixToast />
       {!isLogin && <Navbar />}
       <main className="flex-1">
         <Routes>

@@ -51,7 +51,7 @@ const AdminContextProvider = (props) => {
         try {
             const { data } = await axios.post(backendUrl + '/api/admin/change-availability', { docId }, { headers: { aToken } });
             if (data.success) {
-                toast.success(data.message);
+                toast.success(data.message, { toastId: 'availability-changed' });
                 getAllDoctors();
             } else {
                 setDoctors(prevDoctors);
